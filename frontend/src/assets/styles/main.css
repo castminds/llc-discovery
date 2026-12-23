@@ -1,0 +1,485 @@
+:root {
+    font-family:
+        'Avenir Next', ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
+    color: #1d1740;
+    background: #fff;
+    font-weight: 650;
+    color-scheme: light;
+    --ink: #1d1740;
+    --red: #ff6b5e;
+    --orange: #ff9a3d;
+    --yellow: #ffd91a;
+    --green: #4fe07a;
+    --blue: #4cc4ff;
+    --purple: #c08bff;
+    --pink: #ff8fc4;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+}
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible {
+    outline: 4px solid #2334e0;
+    outline-offset: 4px;
+}
+h1:focus {
+    outline: none;
+}
+[hidden] {
+    display: none !important;
+}
+.art {
+    width: 1.2em;
+    height: 1.2em;
+    vertical-align: middle;
+}
+.shell {
+    max-width: 1136px;
+    min-height: 100svh;
+    margin: auto;
+    padding: 0 clamp(16px, 4vw, 52px);
+    display: flex;
+    flex-direction: column;
+}
+header {
+    min-height: 88px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+main {
+    flex: 1;
+    padding: 8px 0 24px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: clamp(1rem, 2.6vw, 1.4rem);
+    font-weight: 900;
+    text-align: left;
+}
+.brand img {
+    width: 48px;
+    height: 48px;
+}
+.utility,
+.back,
+.listen {
+    min-height: 52px;
+    padding: 0 18px;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 800;
+}
+.utility {
+    white-space: nowrap;
+}
+.utility .art,
+.listen .art {
+    width: 1.6em;
+    height: 1.6em;
+    margin-right: 4px;
+}
+.hero h1,
+.section-title {
+    margin: 0;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+}
+.hero p {
+    margin: 16px 0 0;
+    font-size: clamp(1.08rem, 2.5vw, 1.4rem);
+}
+.section-title {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+/* Each picture sits on a bright circle instead of inside a card. */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(20px, 3vw, 34px) clamp(12px, 3vw, 36px);
+    margin-top: 30px;
+}
+.card {
+    width: clamp(128px, 25%, 230px);
+    padding: 0;
+    border: 0;
+    background: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.card .icon {
+    width: min(100%, 178px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--tint);
+}
+.card .icon .art {
+    width: 68%;
+    height: 68%;
+}
+.card strong {
+    margin-top: 10px;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+}
+.play {
+    padding: clamp(20px, 4vw, 40px) clamp(12px, 3vw, 32px);
+    background: var(--tint);
+    text-align: center;
+}
+.prompt {
+    margin: 14px 0;
+    font-size: clamp(1.18rem, 3vw, 1.55rem);
+    line-height: 1.35;
+}
+.feedback {
+    min-height: 1.4em;
+    margin: 16px 0 8px;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+.next {
+    min-height: 56px;
+    padding: 0 28px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+}
+footer {
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.95rem;
+}
+footer p {
+    margin: 4px 0;
+}
+.credit {
+    font-size: 0.8rem;
+}
+.credit a {
+    color: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+    button {
+        transition: transform 0.12s;
+    }
+    .card:active,
+    .choice:active {
+        transform: scale(0.95);
+    }
+}
+
+.peach {
+    --tint: var(--orange);
+}
+.lilac {
+    --tint: var(--purple);
+}
+.lemon {
+    --tint: var(--yellow);
+}
+.mint {
+    --tint: var(--green);
+}
+.sky {
+    --tint: var(--blue);
+}
+.pink {
+    --tint: var(--pink);
+}
+.hero {
+    background: linear-gradient(#4cc4ff 0 calc(100% - 34px), #4fe07a 0);
+}
+.hero-copy {
+    padding: clamp(24px, 5vw, 52px) clamp(18px, 5vw, 56px) 20px;
+}
+.hero-copy .listen {
+    margin-top: 18px;
+}
+/* The garden has its own row, so it never covers the greeting. */
+.garden {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: clamp(8px, 2vw, 22px);
+    padding: 0 clamp(18px, 5vw, 56px) 12px;
+}
+.garden .art {
+    width: clamp(48px, 8vw, 84px);
+    height: clamp(48px, 8vw, 84px);
+}
+.garden .art:first-child {
+    transform: translateY(-45%) rotate(-10deg);
+}
+.garden .art:last-child {
+    width: clamp(34px, 5vw, 52px);
+    height: clamp(34px, 5vw, 52px);
+}
+@media (min-width: 760px) {
+    .hero {
+        display: flex;
+        justify-content: space-between;
+    }
+    .hero-copy {
+        padding-bottom: 62px;
+    }
+    .garden {
+        padding-left: 0;
+    }
+}
+.menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.card {
+    width: 100%;
+    justify-self: center;
+}
+.card-subject {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+.card strong {
+    margin-top: 2px;
+}
+.card-detail {
+    margin-top: 4px;
+    font-size: 1rem;
+    line-height: 1.3;
+}
+.game-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 11px;
+    margin-bottom: 16px;
+}
+.steps,
+.beats {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+.steps i,
+.beats i {
+    width: 16px;
+    height: 16px;
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    background: #fff;
+}
+.steps .filled,
+.beats .filled {
+    background: #ff2f6d;
+}
+.beats {
+    margin: 14px 0;
+}
+.beats i {
+    width: 30px;
+    height: 30px;
+}
+.picture {
+    min-height: 1em;
+    margin: 18px 0;
+    font-size: clamp(1.7rem, 6.4vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.2;
+    white-space: pre-wrap;
+}
+.choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 2vw, 22px);
+    max-width: 680px;
+    margin: 20px auto 0;
+}
+.choice {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: clamp(1rem, 2.6vw, 1.25rem);
+    font-weight: 900;
+}
+.choice-icon,
+.choice-text {
+    width: min(100%, 158px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 8px;
+    border: 5px solid transparent;
+    border-radius: 50%;
+    background: #fff;
+}
+.choice-icon .art {
+    width: 68%;
+    height: 68%;
+}
+.choice-text {
+    font-size: clamp(1.7rem, 6vw, 2.7rem);
+}
+.choice.tried .choice-icon,
+.choice.tried .choice-text {
+    border: 5px dashed var(--ink);
+}
+.choice:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+.choice.correct {
+    opacity: 1;
+}
+.choice.correct .choice-icon,
+.choice.correct .choice-text,
+.drum.correct {
+    border-color: #0b7a33;
+    background: #c9ffd6;
+}
+.game-bottom {
+    min-height: 37px;
+}
+.finish-star {
+    margin: 16px 0;
+    font-size: clamp(5rem, 14vw, 8rem);
+    line-height: 1;
+}
+.finish-actions,
+.trace-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.word-card {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 4px;
+    width: 220px;
+    height: 220px;
+    margin: 18px auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+}
+.word-card > span {
+    font-size: 3.6rem;
+    line-height: 1;
+}
+.word-card strong {
+    font-size: 1.85rem;
+    line-height: 1;
+}
+.word-card small {
+    font-size: 1.05rem;
+}
+.spanish-question {
+    margin-bottom: 0;
+    font-size: 1.15rem;
+}
+.trace-board {
+    width: min(100%, 330px, 40svh);
+    min-width: min(100%, 230px);
+    height: auto;
+    display: block;
+    margin: 16px auto 14px;
+    background: #fff;
+    user-select: none;
+    touch-action: none;
+}
+.trace-board .guide {
+    stroke: #cfe0f5;
+    stroke-width: 1.5;
+    fill: none;
+}
+.trace-board .stroke-guide {
+    stroke: #8b7bb8;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 1 10;
+    fill: none;
+}
+.trace-ink polyline {
+    stroke: #ff2f6d;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+.trace-dot {
+    fill: #ffd91a;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    pointer-events: none;
+}
+.music-controls {
+    margin: 16px 0;
+}
+.drum span {
+    display: block;
+    font-size: 8rem;
+    line-height: 1;
+}
+.note-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 440px;
+    margin: auto;
+}
+.note-pair {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+}
+.note-pick {
+    width: min(100%, 150px);
+    aspect-ratio: 1;
+    border: 5px solid transparent;
+    border-radius: 50%;
+    background: #fff;
+}
+.note-pick.correct {
+    border-color: #0b7a33;
+    background: #c9ffd6;
+}
+@media (max-width: 690px) {
+    .menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .utility {
+        padding: 0 12px;
+    }
+}

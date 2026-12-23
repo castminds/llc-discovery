@@ -9,9 +9,9 @@ The second CAST Minds prototype is an early-learning playroom. Six activities us
 Requires Python 3.10 or later. Clone the repository and start the server:
 
 ```bash
-git clone https://github.com/castminds/cast-minds-discovery.git
-cd cast-minds-discovery
-python3 app.py
+git clone https://github.com/castminds/llc-discovery.git
+cd llc-discovery
+python3 backend/app.py
 ```
 
 Open [the playroom](http://localhost:3000). Use `--port` to select another port. The server uses the Python standard library.
@@ -31,9 +31,9 @@ Give the learner time to initiate, retry, or stop an activity. The observations 
 
 ## Maintenance
 
-1. Edit the activities and recording references in `content.json`. Use zero-based answer indices. Trace coordinates refer to a 170 by 185 drawing board. Pitch values are frequencies in hertz.
-2. Review the affected screen and its feedback together. Python builds each destination in `playroom.py`. The browser handles pointer input in `trace.js` and sound synthesis in `music.js`.
-3. Run `python3 -m unittest discover -s tests -v`. The suite checks catalog validation, game transitions, resources, and HTTP delivery.
+1. Edit the activities and recording references in `backend/content.json`. Use zero-based answer indices. Trace coordinates refer to a 170 by 185 drawing board. Pitch values are frequencies in hertz.
+2. Review the affected screen and its feedback together. Python builds each destination in `backend/playroom.py`. The browser handles pointer input in `backend/trace.js` and sound synthesis in `backend/music.js`.
+3. Run `cd backend && python3 -m unittest discover -s tests -v`. The suite checks catalog validation, game transitions, resources, and HTTP delivery.
 4. Test the playroom on localhost or HTTPS. Once the service worker activates, reload offline and open a new activity. A browser with Web Audio supports the musical demonstrations. Recorded narration is bundled with the project.
 
 ## Browser verification
@@ -43,9 +43,9 @@ The optional end-to-end suite uses Playwright with Chromium. With the server run
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r checks/requirements.txt
+python -m pip install -r backend/checks/requirements.txt
 python3 -m playwright install chromium
-python3 checks/browser.py http://localhost:3000
+python3 backend/checks/browser.py http://localhost:3000
 ```
 
 ## Source and evaluation scope
@@ -56,19 +56,39 @@ Software checks establish whether the controls, feedback, audio, and offline scr
 
 ## Independent reproduction
 
-Open the second music round in `content.json`. Predict the correct response from the frequencies, then follow the round through `music_screen` in `playroom.py` and `bindMusic` in `music.js`. Reverse the frequency order and adjust the answer index in a local copy. Verify both the retry and success paths before committing a content change.
+Open the second music round in `backend/content.json`. Predict the correct response from the frequencies, then follow the round through `music_screen` in `backend/playroom.py` and `bindMusic` in `backend/music.js`. Reverse the frequency order and adjust the answer index in a local copy. Verify both the retry and success paths before committing a content change.
+
+## Project structure
+
+```text
+frontend/               Browser edition published by Netlify
+  index.html
+  src/
+    assets/             Recordings, icons, illustrations, and styles
+    components/         Reusable interface pieces
+    context/            State shared between pages
+    data/               Activities, messages, and recording references
+    pages/              One file per screen
+    services/           Speech and musical tones
+    utils/              Small helpers
+    main.js
+backend/                Python edition, its tests, and browser checks
+docs/                   README images
+```
 
 ## Deploy to Netlify
 
-The `site/` folder holds CAST Minds Discovery Playroom, the static browser edition. It has no build step or dependencies and is separate from the Python edition described above.
+The `frontend/` folder holds CAST Minds Discovery Playroom, the static browser edition. It has no build step or dependencies and is separate from the Python edition described above.
 
 1. In Netlify, choose **Add new project**, then **Import an existing project**, and select this repository.
-2. Keep the detected settings. `netlify.toml` sets the publish folder to `site`.
+2. Keep the detected settings. `netlify.toml` sets the publish folder to `frontend`.
 3. Deploy. Later pushes to the production branch publish automatically.
 
-To preview locally, run `python3 -m http.server 8080 --directory site` and open [http://localhost:8080](http://localhost:8080).
+To preview locally, run `python3 -m http.server 8080 --directory frontend` and open [http://localhost:8080](http://localhost:8080).
 
-Edit `site/` directly to change the Netlify edition. Changes to `content.json` do not carry over.
+Edit `frontend/src/data/` to change its activities. Changes to `backend/content.json` do not carry over.
+
+Illustration credits are listed in `frontend/src/assets/images/CREDITS.md`.
 
 ## Code composition
 

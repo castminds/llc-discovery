@@ -24,6 +24,7 @@ APIs for style alone.
 Before submitting a change, run the automated Python suite:
 
 ```sh
+cd backend
 python -m unittest discover -s tests -v
 ```
 

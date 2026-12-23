@@ -1,4 +1,5 @@
-window.teacherAudio = {
+// Maps each spoken line to its recording in assets/audio.
+export const narration = {
     'Try one more time.': 'cb2e860c2aac',
     'You found it!': '70c4bed98a5e',
     'You traced the letter!': 'a12777826210',
