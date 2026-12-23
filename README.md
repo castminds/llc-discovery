@@ -80,7 +80,7 @@ Give the learner time to initiate, retry, or stop an activity. The observations 
 
 ## Python edition
 
-![Python edition home with six activities for early learners](docs/home.png)
+This is the original version of the project, kept for reference. It has an older design and its own copy of the activities. The live site does not use it, and nothing in this section is needed to run or edit the website.
 
 ### Maintenance
 
