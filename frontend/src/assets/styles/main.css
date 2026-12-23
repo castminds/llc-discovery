@@ -174,20 +174,6 @@ main {
     font-size: 1.1rem;
     font-weight: 900;
 }
-footer {
-    padding: 20px 0;
-    text-align: center;
-    font-size: 0.95rem;
-}
-footer p {
-    margin: 4px 0;
-}
-.credit {
-    font-size: 0.8rem;
-}
-.credit a {
-    color: inherit;
-}
 @media (prefers-reduced-motion: no-preference) {
     button {
         transition: transform 0.12s;
