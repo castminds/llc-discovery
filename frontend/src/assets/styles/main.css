@@ -1,6 +1,6 @@
 :root {
     font-family:
-        'Avenir Next', ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
+        "Avenir Next", ui-rounded, "Trebuchet MS", system-ui, sans-serif;
     color: #1d1740;
     background: #fff;
     font-weight: 650;
@@ -173,6 +173,22 @@ main {
     color: #fff;
     font-size: 1.1rem;
     font-weight: 900;
+}
+footer {
+    padding: 16px 0;
+    text-align: center;
+    font-size: 0.85rem;
+}
+footer a,
+.credits a {
+    display: inline-block;
+    padding: 6px 0;
+    color: inherit;
+}
+.credits {
+    max-width: 640px;
+    padding-top: 32px;
+    line-height: 1.5;
 }
 @media (prefers-reduced-motion: no-preference) {
     button {
